@@ -1,5 +1,48 @@
 import type { Box, Rgba } from './9-types';
 
+export function alignFrames(frames: Uint8Array[], width: number, height: number, fill: Rgba, center: boolean, backgroundOf: (index: number, rgba: Uint8Array) => boolean): void {
+    const bottoms: number[] = [];
+    const centers: number[] = [];
+
+    const boxes = frames.map(
+        (frame) => {
+            const box = contentBox(width, height, (index) => backgroundOf(index, frame));
+            if (!box) {
+                bottoms.push(height);
+                centers.push(Math.floor(width / 2));
+                return undefined;
+            }
+            bottoms.push(box.y + box.h);
+            centers.push(box.x + Math.floor(box.w / 2));
+            return box;
+        }
+    );
+
+    const ground = median(bottoms);
+    const midX = median(centers);
+
+    frames.forEach(
+        (frame, index) => {
+            if (!boxes[index]) {
+                return;
+            }
+
+            const dy = ground - (bottoms[index] ?? ground);
+            const dx = center ? midX - (centers[index] ?? midX) : 0;
+            if (dx === 0 && dy === 0) {
+                return;
+            }
+
+            frames[index] = compositeShift(frame, width, height, dx, dy, fill);
+            console.log(`frame ${index} moved by x ${dx}, y ${dy}`);
+        }
+    );
+
+    console.log(`ground line at y=${ground} of each ${width}x${height} cell`);
+}
+
+//---------------------------------------------------------------------------
+
 function contentBox(width: number, height: number, isBackground: (index: number) => boolean): Box | undefined {
     let minX = width;
     let minY = height;
@@ -12,6 +55,7 @@ function contentBox(width: number, height: number, isBackground: (index: number)
             if (isBackground(index)) {
                 continue;
             }
+
             if (x < minX) minX = x;
             if (y < minY) minY = y;
             if (x > maxX) maxX = x;
@@ -54,9 +98,10 @@ function compositeShift(src: Uint8Array, width: number, height: number, dx: numb
             if (nextX < 0 || nextX >= width) {
                 continue;
             }
+            
             const srcOffset = (y * width + x) * 4;
             const dstOffset = (nextY * width + nextX) * 4;
-            
+
             dst[dstOffset] = src[srcOffset] ?? 0;
             dst[dstOffset + 1] = src[srcOffset + 1] ?? 0;
             dst[dstOffset + 2] = src[srcOffset + 2] ?? 0;
@@ -65,39 +110,4 @@ function compositeShift(src: Uint8Array, width: number, height: number, dx: numb
     }
 
     return dst;
-}
-
-export function alignFrames(frames: Uint8Array[], width: number, height: number, fill: Rgba, center: boolean, backgroundOf: (index: number, rgba: Uint8Array) => boolean): void {
-    const bottoms: number[] = [];
-    const centers: number[] = [];
-
-    const boxes = frames.map(
-        (frame) => {
-            const box = contentBox(width, height, (index) => backgroundOf(index, frame));
-            if (!box) {
-                bottoms.push(height);
-                centers.push(Math.floor(width / 2));
-                return undefined;
-            }
-            bottoms.push(box.y + box.h);
-            centers.push(box.x + Math.floor(box.w / 2));
-            return box;
-        }
-    );
-
-    const ground = median(bottoms);
-    const midX = median(centers);
-
-    frames.forEach(
-        (frame, index) => {
-            if (!boxes[index]) return;
-            const dy = ground - (bottoms[index] ?? ground);
-            const dx = center ? midX - (centers[index] ?? midX) : 0;
-            if (dx === 0 && dy === 0) return;
-            frames[index] = compositeShift(frame, width, height, dx, dy, fill);
-            console.log(`frame ${index} moved by x ${dx}, y ${dy}`);
-        }
-    );
-
-    console.log(`ground line at y=${ground} of each ${width}x${height} cell`);
 }
