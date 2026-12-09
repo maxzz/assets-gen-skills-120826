@@ -2,7 +2,7 @@ import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { parseColor } from './colors';
 import { USAGE } from './usage';
-import { CliError, type Options } from './types';
+import { CliError, type Options } from './9-types';
 
 function positiveInt(label: string, value: string): number {
   if (!/^[1-9]\d*$/.test(value)) {

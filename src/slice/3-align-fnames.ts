@@ -1,4 +1,4 @@
-import type { Box, Rgba } from './types';
+import type { Box, Rgba } from './9-types';
 
 export function contentBox(
   width: number,

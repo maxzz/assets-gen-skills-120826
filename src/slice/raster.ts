@@ -1,6 +1,6 @@
 import { access } from 'node:fs/promises';
 import sharp from 'sharp';
-import { CliError, type Raster, type Rgba } from './types';
+import { CliError, type Raster, type Rgba } from './9-types';
 
 export function pixelAt(rgba: Uint8Array, width: number, x: number, y: number): Rgba {
   const index = (y * width + x) * 4;

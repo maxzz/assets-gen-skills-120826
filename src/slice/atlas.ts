@@ -1,4 +1,4 @@
-import type { Rgba } from './types';
+import type { Rgba } from './9-types';
 
 export function frameFileName(name: string, index: number): string {
   return `${name}_${index.toString().padStart(2, '0')}`;

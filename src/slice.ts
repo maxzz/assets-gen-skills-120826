@@ -18,9 +18,9 @@
  * Writes DIR/frames/NAME_00.png..., DIR/NAME.gif, DIR/NAME_atlas.png, DIR/NAME.json.
  * A multi-page image (a native GIF) is laid out as one horizontal strip first.
  */
-import { parseOptions } from './slice/options';
-import { sliceSheet } from './slice/pipeline';
-import { CliError } from './slice/types';
+import { parseOptions } from './slice/1-options';
+import { sliceSheet } from './slice/2-pipeline';
+import { CliError } from './slice/9-types';
 
 try {
   await sliceSheet(parseOptions(process.argv.slice(2)));
