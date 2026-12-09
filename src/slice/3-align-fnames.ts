@@ -1,6 +1,6 @@
 import type { Box, Rgba } from './9-types';
 
-export function contentBox(width: number, height: number, isBackground: (index: number) => boolean): Box | undefined {
+function contentBox(width: number, height: number, isBackground: (index: number) => boolean): Box | undefined {
     let minX = width;
     let minY = height;
     let maxX = -1;
@@ -26,13 +26,13 @@ export function contentBox(width: number, height: number, isBackground: (index: 
 }
 
 /** Lower median, matching `sort -n | awk '{ a[NR]=$1 } END { print a[int((NR+1)/2)] }'`. */
-export function median(values: number[]): number {
+function median(values: number[]): number {
     const sorted = [...values].sort((a, b) => a - b);
     const index = Math.floor((sorted.length + 1) / 2) - 1;
     return sorted[index] ?? 0;
 }
 
-export function compositeShift(src: Uint8Array, width: number, height: number, dx: number, dy: number, background: Rgba): Uint8Array {
+function compositeShift(src: Uint8Array, width: number, height: number, dx: number, dy: number, background: Rgba): Uint8Array {
     const dst = new Uint8Array(width * height * 4);
 
     for (let pixel = 0; pixel < width * height; pixel += 1) {
