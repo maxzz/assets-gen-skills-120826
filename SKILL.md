@@ -15,8 +15,9 @@ description: >-
   or pixel-art sprites (the model fails at pixel art).
 license: MIT
 compatibility: >-
-  Needs Node.js 20 or newer. From the repository root, npm install builds
-  dist/slice.js with Vite. Slicing does not need ImageMagick or bash. Making
+  Needs Node.js 20 or newer. Run `npm install` in this skill's folder first:
+  in a source checkout it also builds dist/slice.js with Vite. Slicing does not
+  need ImageMagick or bash. Making
   the sheet still needs a VARG_API_KEY or the varg MCP connection
   (https://mcp.varg.ai/mcp). One sheet costs one image: 6 credits at 1024×1024
   (measured 2026-11-05).
@@ -45,7 +46,7 @@ Two routes:
 | Timing | Yours, in the engine | `frame_duration_ms` |
 | Cost | one image (6 credits at 1024², more for 2048², estimate first) | one image |
 
-The slicer is `dist/slice.js`, built by Vite from `src/slice.ts`. Run that file. Do not reimplement the crop, key, align, GIF, or JSON steps. If `dist/slice.js` is missing, or Node cannot resolve `sharp`, run `npm install` from the repository root. After any edit to `src/slice.ts`, run `npm run build`.
+The slicer is `dist/slice.js`, built by Vite from `src/slice.ts`. Run that file. Do not reimplement the crop, key, align, GIF, or JSON steps. If `dist/slice.js` is missing, or Node cannot resolve `sharp`, run `npm install` in this skill's folder. After any edit to `src/slice.ts`, run `npm run build`.
 
 ## 1. The 4×4 sheet spec
 
@@ -201,7 +202,7 @@ identical between them.
 
 ## 3. Slice it: dist/slice.js
 
-From the repository root, after `npm install`:
+From this skill's folder, after `npm install`:
 
 ```bash
 node dist/slice.js knight_run.png 4 4
@@ -268,7 +269,7 @@ A one-page GIF is sliced like a PNG.
 
 | What you see | Fix |
 |---|---|
-| `dist/slice.js` is missing, or Node cannot find `sharp` | From the repository root, `npm install` (Node.js 20+). After editing `src/slice.ts`, `npm run build` |
+| `dist/slice.js` is missing, or Node cannot find `sharp` | In this skill's folder, `npm install` (Node.js 20+). After editing `src/slice.ts`, `npm run build` |
 | A limb, sword or effect crosses into the next cell | The "everything inside its cell" block; smaller swings; a bigger sheet (2048²) |
 | The character grows or shrinks between frames | "The same character scale in all 16 frames", "No camera zoom" |
 | The feet jump up and down | `--align` (not for airborne frames) |

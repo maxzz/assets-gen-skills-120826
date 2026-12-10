@@ -1,0 +1,52 @@
+// Assemble the installable skill folder: skill-dist/<package name>/
+// SKILL.md + the Vite-built slicer (dist/slice.js) + LICENSE + a minimal
+// package.json carrying the `sharp` runtime dependency, so the folder is
+// self-contained once installed. Anyone can then install it with the
+// skills CLI, e.g.:
+//   pnpm dlx skills add ./skill-dist/gpt-image-sprite-sheet
+// Run via `npm run build:skill`, which builds dist/slice.js first.
+import { access, copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const pkg = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'));
+
+const built = path.join(root, 'dist', 'slice.js');
+try {
+  await access(built);
+} catch {
+  console.error(`Missing ${path.relative(root, built)}. Run \`npm run build\` first (or use \`npm run build:skill\`).`);
+  process.exit(1);
+}
+
+const skillDir = path.join(root, 'skill-dist', pkg.name);
+await rm(skillDir, { recursive: true, force: true });
+await mkdir(path.join(skillDir, 'dist'), { recursive: true });
+
+for (const file of ['SKILL.md', 'LICENSE']) {
+  await copyFile(path.join(root, file), path.join(skillDir, file));
+}
+await copyFile(built, path.join(skillDir, 'dist', 'slice.js'));
+
+// Minimal manifest for the installed skill: enough for `npm install` in the
+// skill folder to fetch sharp, and for the folder to publish as-is.
+const manifest = {
+  name: pkg.name,
+  version: pkg.version,
+  description: pkg.description,
+  license: pkg.license,
+  type: 'module',
+  engines: pkg.engines,
+  bin: pkg.bin,
+  files: ['dist', 'SKILL.md', 'LICENSE'],
+  dependencies: { sharp: pkg.dependencies.sharp },
+};
+await writeFile(path.join(skillDir, 'package.json'), `${JSON.stringify(manifest, null, 2)}\n`);
+
+const shown = path.relative(root, skillDir).replaceAll(path.sep, '/');
+console.log(`Built skill folder: ${shown}/`);
+console.log('Install it with:');
+console.log(`  pnpm dlx skills add ./${shown}        (this project)`);
+console.log(`  pnpm dlx skills add ./${shown} -g     (all projects)`);
+console.log('Then run `npm install` once in the installed skill folder to fetch sharp.');

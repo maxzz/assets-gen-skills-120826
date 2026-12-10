@@ -16,6 +16,15 @@ npm install
 
 `npm install` builds `dist/slice.js` with Vite. After you edit `src/slice.ts`, run `npm run build`. `npm test` typechecks, rebuilds, and runs the slicer against generated sheets.
 
+### Build an installable skill folder
+
+```bash
+npm run build:skill
+pnpm dlx skills add ./skill-dist/gpt-image-sprite-sheet
+```
+
+`build:skill` assembles `skill-dist/gpt-image-sprite-sheet/` — `SKILL.md`, the built `dist/slice.js`, `LICENSE`, and a minimal `package.json` with the `sharp` runtime dependency — separate from the Vite output in `dist/`. Anyone can install that folder with the skills CLI (`pnpm dlx skills add ...`, or `npx skills add ...`; add `-g` for all projects), then run `npm install` once inside the installed skill folder to fetch `sharp`. `skill-dist/` is gitignored, like `dist/`.
+
 | Path | Role |
 |---|---|
 | `src/slice.ts` | Slicer source |
