@@ -1,11 +1,11 @@
 import { mkdir, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
+import { crop, loadRaster, pixelAt, writePng } from './3-raster';
 import { alignFrames } from './4-align-fnames';
 import { buildAtlas, atlasJson, frameFileName } from './5-atlas';
 import { keyColor, withinFuzz } from './color-key';
 import { gifDelayCentiseconds, writeGif } from './gif';
-import { crop, loadRaster, pixelAt, writePng } from './3-raster';
 import { CliError, type Options, type Rgba } from './9-types';
 
 export async function sliceSheet(options: Options): Promise<void> {
@@ -71,11 +71,19 @@ export async function sliceSheet(options: Options): Promise<void> {
         );
     }
 
+    //-----------------------------------------------------------------------
+
     const framesDir = path.join(options.outDir, 'frames');
     await mkdir(framesDir, { recursive: true });
     const prefix = `${options.name}_`;
     const stale = (await readdir(framesDir)).filter((file) => file.startsWith(prefix) && file.endsWith('.png'));
-    await Promise.all(stale.map((file) => rm(path.join(framesDir, file))));
+    await Promise.all(
+        stale.map(
+            (file) => rm(path.join(framesDir, file))
+        )
+    );
+
+    //-----------------------------------------------------------------------
 
     const delayCs = gifDelayCentiseconds(options.fps);
     const durationMs = delayCs * 10;
@@ -87,7 +95,7 @@ export async function sliceSheet(options: Options): Promise<void> {
     await Promise.all(
         frames.map(
             (frame, index) => writePng(path.join(framesDir, `${frameFileName(options.name, index)}.png`), frame, cellWidth, cellHeight),
-        ),
+        )
     );
 
     await writeFile(path.join(options.outDir, `${options.name}.gif`), gif);
@@ -107,6 +115,8 @@ export async function sliceSheet(options: Options): Promise<void> {
             durationMs,
         ),
     );
+
+    //-----------------------------------------------------------------------
 
     const last = frameFileName(options.name, options.frameCount - 1);
 
