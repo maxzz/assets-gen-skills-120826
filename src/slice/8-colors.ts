@@ -26,7 +26,9 @@ const NAMED_COLORS: Record<string, [number, number, number]> = {
 export function parseColor(input: string): [number, number, number] {
     const text = input.trim().toLowerCase();
     const named = NAMED_COLORS[text];
-    if (named) return named;
+    if (named) {
+        return named;
+    }
 
     const hex = text.startsWith('#') ? text.slice(1) : text;
     if (/^[0-9a-f]{3}$/.test(hex)) {
@@ -35,6 +37,7 @@ export function parseColor(input: string): [number, number, number] {
         const b = hex[2] ?? '0';
         return [Number.parseInt(r + r, 16), Number.parseInt(g + g, 16), Number.parseInt(b + b, 16)];
     }
+    
     if (/^[0-9a-f]{6}$/.test(hex)) {
         return [
             Number.parseInt(hex.slice(0, 2), 16),

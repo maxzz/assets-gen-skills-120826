@@ -2,13 +2,6 @@ import { GIFEncoder, applyPalette, quantize } from 'gifenc';
 
 //---------------------------------------------------------------------------
 
-/** GIF delay in 1/100 s, matching slice.sh: int(100/fps + 0.5), minimum 2. */
-export function gifDelayCentiseconds(fps: number): number {
-    return Math.max(2, Math.floor(100 / fps + 0.5));
-}
-
-//---------------------------------------------------------------------------
-
 export function writeGif(frames: Uint8Array[], width: number, height: number, delayMs: number): Uint8Array {
     const transparent = hasTransparency(frames);
     const format = transparent ? 'rgba4444' : 'rgb565';
@@ -86,4 +79,11 @@ function hasTransparency(frames: Uint8Array[]): boolean {
             return false;
         }
     );
+}
+
+//---------------------------------------------------------------------------
+
+/** GIF delay in 1/100 s, matching slice.sh: int(100/fps + 0.5), minimum 2. */
+export function gifDelayCentiseconds(fps: number): number {
+    return Math.max(2, Math.floor(100 / fps + 0.5));
 }

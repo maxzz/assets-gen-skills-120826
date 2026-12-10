@@ -11,11 +11,17 @@ export function withinFuzz(
     keyB: number,
     fuzzPercent: number,
 ): boolean {
-    if (fuzzPercent >= 100) return true;
+    if (fuzzPercent >= 100) {
+        return true;
+    }
+
     const dr = r - keyR;
     const dg = g - keyG;
     const db = b - keyB;
-    if (fuzzPercent <= 0) return dr === 0 && dg === 0 && db === 0;
+    if (fuzzPercent <= 0) {
+        return dr === 0 && dg === 0 && db === 0;
+    }
+
     const distance = (dr * dr + dg * dg + db * db) / (3 * 255 * 255);
     const fuzz = fuzzPercent / 100;
     return distance <= fuzz * fuzz;
@@ -24,7 +30,11 @@ export function withinFuzz(
 export function keyColor(rgba: Uint8Array, key: [number, number, number], fuzz: number): void {
     for (let index = 0; index < rgba.length; index += 4) {
         const alpha = rgba[index + 3] ?? 0;
-        if (alpha === 0) continue;
+        
+        if (alpha === 0) {
+            continue;
+        }
+
         if (
             withinFuzz(
                 rgba[index] ?? 0,

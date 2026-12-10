@@ -1,12 +1,12 @@
 import { mkdir, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
+import { CliError, type Options, type Rgba } from './9-types';
 import { crop, loadRaster, pixelAt, writePng } from './3-raster';
 import { alignFrames } from './4-align-fnames';
 import { buildAtlas, atlasJson, frameFileName } from './5-atlas';
-import { keyColor, withinFuzz } from './color-key';
-import { gifDelayCentiseconds, writeGif } from './gif';
-import { CliError, type Options, type Rgba } from './9-types';
+import { gifDelayCentiseconds, writeGif } from './6-gif';
+import { keyColor, withinFuzz } from './7-color-key';
 
 export async function sliceSheet(options: Options): Promise<void> {
     const sheet = await loadRaster(options.sheetPath);
