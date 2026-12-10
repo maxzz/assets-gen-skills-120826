@@ -173,7 +173,8 @@ Show one continuous action in 4 columns × 4 rows, 16 frames in total.
 
 </details>
 
-His second step, in ChatGPT's Work mode: 「この画像を均等に分割してGIFを作成。各フレームの前後でキャラの立ち位置や設置面が合うように調整する。」
+
+His second step, in ChatGPT's Work mode: "Divide this image into equal parts to create a GIF. Adjust each frame so that the character's positioning and the surface they are standing on align consistently."
 "Split this image evenly and make a GIF. Adjust it so the character's standing position and ground
 contact match from frame to frame." That step is `node dist/slice.js … --align` (section 3).
 
