@@ -1,5 +1,5 @@
 {
-    "name": "gpt-image-sprite-sheet",
+    "name": "gpt-image-26-sprite-sheet",
     "version": "1.0.5",
     "description": "Slice a game sprite sheet into frames, a looping GIF, an atlas PNG, and a TexturePacker JSON atlas for Phaser and Godot.",
     "license": "MIT",

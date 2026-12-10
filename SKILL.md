@@ -1,5 +1,5 @@
 ---
-name: gpt-image-sprite-sheet
+name: gpt-image-26-sprite-sheet
 description: >-
   Make 2D game sprite sheets with GPT Image 2.6 on varg and turn them into
   game-ready files: a strict 4×4 sheet spec (16 frames, equal cells, fixed scale
