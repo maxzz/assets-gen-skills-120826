@@ -134,9 +134,10 @@ Show one continuous action in 4 columns × 4 rows, 16 frames in total.
 - The same detail, line, colour and shading in every frame
 ```
 
-Ukrainian translation:
+<details>
+<summary>Ukrainian translation — collapsed, click to expand</summary>
 
-```
+```text
 Використовуючи цього персонажа як референс, створи 2D-анімаційний спрайтшит для гри.
 Дія: «[🔴 впиши дію тут]»
 
@@ -171,6 +172,8 @@ Ukrainian translation:
 - Не окремий малюнок: насамперед безперервна цілісність анімаційного матеріалу
 - Однакова щільність промальовування, лінія, заливка та затінення в кожному кадрі
 ```
+
+</details>
 
 His second step, in ChatGPT's Work mode: 「この画像を均等に分割してGIFを作成。各フレームの前後でキャラの立ち位置や設置面が合うように調整する。」
 "Split this image evenly and make a GIF. Adjust it so the character's standing position and ground
