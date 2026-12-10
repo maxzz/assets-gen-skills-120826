@@ -1,8 +1,8 @@
-import path from 'node:path';
-import { parseArgs } from 'node:util';
-import { parseColor } from './8-colors';
-import { USAGE } from './h-usage';
-import { CliError, type Options } from './9-types';
+import path from "node:path";
+import { parseArgs } from "node:util";
+import { parseColor } from "./8-colors";
+import { USAGE } from "./h-usage";
+import { CliError, type Options } from "./9-types";
 
 function positiveInt(label: string, value: string): number {
   if (!/^[1-9]\d*$/.test(value)) {

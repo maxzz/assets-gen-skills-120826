@@ -1,4 +1,4 @@
-import { GIFEncoder, applyPalette, quantize } from 'gifenc';
+import { GIFEncoder, applyPalette, quantize } from "gifenc";
 
 //---------------------------------------------------------------------------
 

@@ -1,4 +1,4 @@
-import type { Box, Rgba } from './9-types';
+import { type Box, type Rgba } from "./9-types";
 
 export function alignFrames(frames: Uint8Array[], width: number, height: number, fill: Rgba, center: boolean, backgroundOf: (index: number, rgba: Uint8Array) => boolean): void {
     const bottoms: number[] = [];

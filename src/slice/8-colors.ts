@@ -1,4 +1,4 @@
-import { CliError } from './9-types';
+import { CliError } from "./9-types";
 
 const NAMED_COLORS: Record<string, [number, number, number]> = {
     white: [255, 255, 255],

@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite';
+import { defineConfig } from "vite";
 
 // Node CLI, not a browser bundle. `build.ssr` selects the Node platform so
 // node: built-ins stay as imports. sharp stays external (native addon).

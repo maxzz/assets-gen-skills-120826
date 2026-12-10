@@ -1,7 +1,7 @@
-import { access } from 'node:fs/promises';
-import sharp from 'sharp';
+import { access } from "node:fs/promises";
+import sharp from "sharp";
 
-import { CliError, type Raster, type Rgba } from './9-types';
+import { CliError, type Raster, type Rgba } from "./9-types";
 
 //---------------------------------------------------------------------------
 
