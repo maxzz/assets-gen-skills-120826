@@ -1,10 +1,13 @@
 // Assemble the installable skill folder: skill-dist/<package name>/
+// The caller (`npm run build:skill`) has already bumped the patch version
+// before this runs, so the manifest below carries the new version.
 // SKILL.md + the Vite-built slicer (dist/slice.js) + LICENSE + a minimal
 // package.json carrying the `sharp` runtime dependency, so the folder is
 // self-contained once installed. Anyone can then install it with the
 // skills CLI, e.g.:
 //   pnpm dlx skills add ./skill-dist/gpt-image-sprite-sheet
 // Run via `npm run build:skill`, which builds dist/slice.js first.
+
 import { access, copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -14,33 +17,39 @@ const pkg = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'));
 
 const built = path.join(root, 'dist', 'slice.js');
 try {
-  await access(built);
+    await access(built);
 } catch {
-  console.error(`Missing ${path.relative(root, built)}. Run \`npm run build\` first (or use \`npm run build:skill\`).`);
-  process.exit(1);
+    console.error(`Missing ${path.relative(root, built)}. Run \`npm run build\` first (or use \`npm run build:skill\`).`);
+    process.exit(1);
 }
 
 const skillDir = path.join(root, 'skill-dist', pkg.name);
 await rm(skillDir, { recursive: true, force: true });
 await mkdir(path.join(skillDir, 'dist'), { recursive: true });
 
-for (const file of ['SKILL.md', 'LICENSE']) {
-  await copyFile(path.join(root, file), path.join(skillDir, file));
-}
+await copyFile(path.join(root, 'LICENSE'), path.join(skillDir, 'LICENSE'));
+
+// Copy SKILL.md with its frontmatter version synced to the (just bumped)
+// package version, so the built skill never reports a stale version.
+const skillMd = await readFile(path.join(root, 'SKILL.md'), 'utf8');
+await writeFile(
+  path.join(skillDir, 'SKILL.md'),
+  skillMd.replace(/^(\s*version:\s*")[^"]+(")/m, `$1${pkg.version}$2`),
+);
 await copyFile(built, path.join(skillDir, 'dist', 'slice.js'));
 
 // Minimal manifest for the installed skill: enough for `npm install` in the
 // skill folder to fetch sharp, and for the folder to publish as-is.
 const manifest = {
-  name: pkg.name,
-  version: pkg.version,
-  description: pkg.description,
-  license: pkg.license,
-  type: 'module',
-  engines: pkg.engines,
-  bin: pkg.bin,
-  files: ['dist', 'SKILL.md', 'LICENSE'],
-  dependencies: { sharp: pkg.dependencies.sharp },
+    name: pkg.name,
+    version: pkg.version,
+    description: pkg.description,
+    license: pkg.license,
+    type: 'module',
+    engines: pkg.engines,
+    bin: pkg.bin,
+    files: ['dist', 'SKILL.md', 'LICENSE'],
+    dependencies: { sharp: pkg.dependencies.sharp },
 };
 await writeFile(path.join(skillDir, 'package.json'), `${JSON.stringify(manifest, null, 2)}\n`);
 
