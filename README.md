@@ -23,7 +23,7 @@ npm run build:skill
 pnpm dlx skills add ./skill-dist/gpt-image-sprite-sheet
 ```
 
-`build:skill` first bumps the patch version (`pnpm version patch --no-git-tag-version` — updates `package.json` and the lockfile, with no git commit or tag), then assembles `skill-dist/gpt-image-sprite-sheet/` — `SKILL.md`, the built `dist/slice.js`, `LICENSE`, and a minimal `package.json` with the `sharp` runtime dependency — separate from the Vite output in `dist/`. Anyone can install that folder with the skills CLI (`pnpm dlx skills add ...`, or `npx skills add ...`; add `-g` for all projects), then run `npm install` once inside the installed skill folder to fetch `sharp`. `skill-dist/` is gitignored, like `dist/`.
+`build:skill` first bumps the patch version (`scripts/bump-version.mjs` — updates `package.json` and `package-lock.json`, with no git commit or tag), then assembles `skill-dist/gpt-image-sprite-sheet/` — `SKILL.md`, the built `dist/slice.js`, `LICENSE`, and a minimal `package.json` with the `sharp` runtime dependency — separate from the Vite output in `dist/`. Anyone can install that folder with the skills CLI (`pnpm dlx skills add ...`, or `npx skills add ...`; add `-g` for all projects), then run `npm install` once inside the installed skill folder to fetch `sharp`. `skill-dist/` is gitignored, like `dist/`.
 
 | Path | Role |
 |---|---|

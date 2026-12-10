@@ -1,6 +1,6 @@
 {
     "name": "gpt-image-sprite-sheet",
-    "version": "1.0.1",
+    "version": "1.0.5",
     "description": "Slice a game sprite sheet into frames, a looping GIF, an atlas PNG, and a TexturePacker JSON atlas for Phaser and Godot.",
     "license": "MIT",
     "type": "module",
@@ -35,7 +35,7 @@
     },
     "scripts": {
         "build": "vite build",
-        "build:skill": "pnpm version patch --no-git-tag-version && pnpm run build && node scripts/build-skill.mjs",
+        "build:skill": "node scripts/bump-version.mjs && pnpm run build && node scripts/build-skill.mjs",
         "prepare": "vite build",
         "typecheck": "tsc --noEmit",
         "test": "pnpm run build && pnpm run typecheck && node --test test/cli.test.mjs",
