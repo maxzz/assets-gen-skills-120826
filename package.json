@@ -1,43 +1,43 @@
 {
-  "name": "gpt-image-sprite-sheet",
-  "version": "1.0.0",
-  "description": "Slice a game sprite sheet into frames, a looping GIF, an atlas PNG, and a TexturePacker JSON atlas for Phaser and Godot.",
-  "license": "MIT",
-  "type": "module",
-  "engines": {
-    "node": ">=20"
-  },
-  "bin": {
-    "slice-sprite-sheet": "./dist/slice.js"
-  },
-  "files": [
-    "dist",
-    "SKILL.md",
-    "README.md",
-    "LICENSE"
-  ],
-  "scripts": {
-    "build": "vite build",
-    "prepare": "vite build",
-    "typecheck": "tsc --noEmit",
-    "test": "npm run build && npm run typecheck && node --test test/cli.test.mjs",
-    "slice": "node dist/slice.js"
-  },
-  "keywords": [
-    "sprite-sheet",
-    "texture-atlas",
-    "phaser",
-    "godot",
-    "gif",
-    "gpt-image"
-  ],
-  "dependencies": {
-    "gifenc": "^1.0.3",
-    "sharp": "^0.35.6"
-  },
-  "devDependencies": {
-    "@types/node": "^26.6.11",
-    "typescript": "^7.0.2",
-    "vite": "^8.4.2"
-  }
+    "name": "gpt-image-sprite-sheet",
+    "version": "1.0.0",
+    "description": "Slice a game sprite sheet into frames, a looping GIF, an atlas PNG, and a TexturePacker JSON atlas for Phaser and Godot.",
+    "license": "MIT",
+    "type": "module",
+    "engines": {
+        "node": ">=20"
+    },
+    "bin": {
+        "slice-sprite-sheet": "./dist/slice.js"
+    },
+    "files": [
+        "dist",
+        "SKILL.md",
+        "README.md",
+        "LICENSE"
+    ],
+    "keywords": [
+        "sprite-sheet",
+        "texture-atlas",
+        "phaser",
+        "godot",
+        "gif",
+        "gpt-image"
+    ],
+    "devDependencies": {
+        "@types/node": "^26.6.11",
+        "typescript": "^7.0.2",
+        "vite": "^8.4.2"
+    },
+    "dependencies": {
+        "gifenc": "^1.0.3",
+        "sharp": "^0.35.6"
+    },
+    "scripts": {
+        "build": "vite build",
+        "prepare": "vite build",
+        "typecheck": "tsc --noEmit",
+        "test": "npm run build && npm run typecheck && node --test test/cli.test.mjs",
+        "slice": "node dist/slice.js"
+    }
 }
