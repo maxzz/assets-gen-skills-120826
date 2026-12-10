@@ -53,9 +53,12 @@ The slicer is `dist/slice.js`, built by Vite from `src/slice.ts`. Run that file.
 @SSSS_CRYPTOMAN wrote this for GPT Image 2.5, before native GIFs: 「簡単なプロンプトでもできますが、フレームがズレる場合が多かったので精度を上げた作り方です」
 ("a simple prompt works too, but the frames often shifted, so this is a more precise method";
 [post](https://x.com/SSSS_CRYPTOMAN/status/2097797456117539136), 473 bookmarks). Attach
-the character image in `files`. Original (Japanese):
+the character image in `files`.
 
-```
+<details>
+<summary>Original (Japanese) — collapsed, click to expand</summary>
+
+```text
 このキャラクターを参照して、ゲーム用の2Dアニメーションスプライトシートを作成して。
 内容は「🔴アクションを記入」
 
@@ -90,6 +93,8 @@ the character image in `files`. Original (Japanese):
 ・1枚絵ではなく、アニメーション素材として破綻のない連続性を重視
 ・各フレームの描き込み密度、線、塗り、陰影を統一する
 ```
+
+</details>
 
 English translation:
 
