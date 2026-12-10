@@ -53,45 +53,7 @@ The slicer is `dist/slice.js`, built by Vite from `src/slice.ts`. Run that file.
 @SSSS_CRYPTOMAN wrote this for GPT Image 2.5, before native GIFs: 「簡単なプロンプトでもできますが、フレームがズレる場合が多かったので精度を上げた作り方です」
 ("a simple prompt works too, but the frames often shifted, so this is a more precise method";
 [post](https://x.com/SSSS_CRYPTOMAN/status/2097797456117539136), 473 bookmarks). Attach
-the character image in `files`. Original (Japanese):
-
-```
-このキャラクターを参照して、ゲーム用の2Dアニメーションスプライトシートを作成して。
-内容は「🔴アクションを記入」
-
-1つの連続したアクションを、4列×4行の合計16フレームで表現する。
-
-【スプライトシート仕様】
-・正方形キャンバス
-・4列×4行、合計16フレーム
-・16個のセルは完全に同じ大きさ
-・各セルの上下左右に最低10pxの余白を確保する
-・枠線、グリッド線、数字、文字、記号、UIは一切不要
-・背景は全フレームで統一された単色の白
-・各フレームは左上から右へ、上段から下段へ、時間順に並べる
-
-【最重要：サイズと位置の固定】
-・16フレームすべてでキャラクターの表示倍率を統一する
-・カメラのズームイン、ズームアウトは禁止
-・足元の接地面の基準線を同じ高さに固定する
-・キャラクターの中心位置がフレームの前後で大きく移動しない
-・動きに必要な範囲だけポーズを変える
-
-【最重要：セル内に完全に収める】
-・髪、服、手足、武器、小物、エフェクト、残光、粒子を含むすべてを各セルの内部だけに収める
-・隣のセルにはみ出さない
-・余白10pxの安全領域を侵さない
-・アクションが大きくなっても、キャラクターを縮小して調整しない
-・必要ならエフェクトや腕の振り幅を控えめにして、セル内に収める
-
-【描画方針】
-・2Dゲーム用スプライトとして読みやすい、明快なシルエット
-・フレーム間で自然につながる動き
-・1枚絵ではなく、アニメーション素材として破綻のない連続性を重視
-・各フレームの描き込み密度、線、塗り、陰影を統一する
-```
-
-English translation:
+the character image in `files`.
 
 ```
 Using this character as the reference, create a 2D animation sprite sheet for a game.
@@ -129,9 +91,10 @@ Show one continuous action in 4 columns × 4 rows, 16 frames in total.
 - The same detail, line, colour and shading in every frame
 ```
 
-Ukrainian translation:
+<details>
+<summary>Ukrainian translation — collapsed, click to expand</summary>
 
-```
+```text
 Використовуючи цього персонажа як референс, створи 2D-анімаційний спрайтшит для гри.
 Дія: «[🔴 впиши дію тут]»
 
@@ -167,7 +130,51 @@ Ukrainian translation:
 - Однакова щільність промальовування, лінія, заливка та затінення в кожному кадрі
 ```
 
-His second step, in ChatGPT's Work mode: 「この画像を均等に分割してGIFを作成。各フレームの前後でキャラの立ち位置や設置面が合うように調整する。」
+</details>
+
+<details>
+<summary>Original (Japanese) — collapsed, click to expand</summary>
+
+```text
+このキャラクターを参照して、ゲーム用の2Dアニメーションスプライトシートを作成して。
+内容は「🔴アクションを記入」
+
+1つの連続したアクションを、4列×4行の合計16フレームで表現する。
+
+【スプライトシート仕様】
+・正方形キャンバス
+・4列×4行、合計16フレーム
+・16個のセルは完全に同じ大きさ
+・各セルの上下左右に最低10pxの余白を確保する
+・枠線、グリッド線、数字、文字、記号、UIは一切不要
+・背景は全フレームで統一された単色の白
+・各フレームは左上から右へ、上段から下段へ、時間順に並べる
+
+【最重要：サイズと位置の固定】
+・16フレームすべてでキャラクターの表示倍率を統一する
+・カメラのズームイン、ズームアウトは禁止
+・足元の接地面の基準線を同じ高さに固定する
+・キャラクターの中心位置がフレームの前後で大きく移動しない
+・動きに必要な範囲だけポーズを変える
+
+【最重要：セル内に完全に収める】
+・髪、服、手足、武器、小物、エフェクト、残光、粒子を含むすべてを各セルの内部だけに収める
+・隣のセルにはみ出さない
+・余白10pxの安全領域を侵さない
+・アクションが大きくなっても、キャラクターを縮小して調整しない
+・必要ならエフェクトや腕の振り幅を控えめにして、セル内に収める
+
+【描画方針】
+・2Dゲーム用スプライトとして読みやすい、明快なシルエット
+・フレーム間で自然につながる動き
+・1枚絵ではなく、アニメーション素材として破綻のない連続性を重視
+・各フレームの描き込み密度、線、塗り、陰影を統一する
+```
+
+</details>
+
+
+His second step, in ChatGPT's Work mode: "Divide this image into equal parts to create a GIF. Adjust each frame so that the character's positioning and the surface they are standing on align consistently."
 "Split this image evenly and make a GIF. Adjust it so the character's standing position and ground
 contact match from frame to frame." That step is `node dist/slice.js … --align` (section 3).
 
