@@ -73,7 +73,7 @@ export function writeGif(frames: Uint8Array[], width: number, height: number, de
         }
     );
     gif.finish();
-    
+
     return gif.bytes();
 }
 

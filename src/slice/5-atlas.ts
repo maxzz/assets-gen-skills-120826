@@ -1,8 +1,6 @@
 import type { Rgba } from './9-types';
 
-export function frameFileName(name: string, index: number): string {
-    return `${name}_${index.toString().padStart(2, '0')}`;
-}
+//---------------------------------------------------------------------------
 
 export function buildAtlas(
     frames: Uint8Array[],
@@ -15,6 +13,7 @@ export function buildAtlas(
     const atlasWidth = cols * cellWidth;
     const atlasHeight = rows * cellHeight;
     const atlas = new Uint8Array(atlasWidth * atlasHeight * 4);
+
     for (let pixel = 0; pixel < atlasWidth * atlasHeight; pixel += 1) {
         const offset = pixel * 4;
         atlas[offset] = fill[0];
@@ -22,19 +21,25 @@ export function buildAtlas(
         atlas[offset + 2] = fill[2];
         atlas[offset + 3] = fill[3];
     }
-    frames.forEach((frame, index) => {
-        const col = index % cols;
-        const row = Math.floor(index / cols);
-        const originX = col * cellWidth;
-        const originY = row * cellHeight;
-        for (let y = 0; y < cellHeight; y += 1) {
-            const srcStart = y * cellWidth * 4;
-            const dstStart = ((originY + y) * atlasWidth + originX) * 4;
-            atlas.set(frame.subarray(srcStart, srcStart + cellWidth * 4), dstStart);
+
+    frames.forEach(
+        (frame, index) => {
+            const col = index % cols;
+            const row = Math.floor(index / cols);
+            const originX = col * cellWidth;
+            const originY = row * cellHeight;
+
+            for (let y = 0; y < cellHeight; y += 1) {
+                const srcStart = y * cellWidth * 4;
+                const dstStart = ((originY + y) * atlasWidth + originX) * 4;
+                atlas.set(frame.subarray(srcStart, srcStart + cellWidth * 4), dstStart);
+            }
         }
-    });
+    );
     return atlas;
 }
+
+//---------------------------------------------------------------------------
 
 export function atlasJson(
     name: string,
@@ -50,6 +55,7 @@ export function atlasJson(
 ): string {
     const frames: Record<string, unknown> = {};
     const order: string[] = [];
+
     for (let index = 0; index < frameCount; index += 1) {
         const id = frameFileName(name, index);
         order.push(id);
@@ -86,4 +92,10 @@ export function atlasJson(
         null,
         2,
     )}\n`;
+}
+
+//---------------------------------------------------------------------------
+
+export function frameFileName(name: string, index: number): string {
+    return `${name}_${index.toString().padStart(2, '0')}`;
 }
