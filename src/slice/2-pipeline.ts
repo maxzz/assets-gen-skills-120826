@@ -1,11 +1,11 @@
 import { mkdir, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
-import { alignFrames } from './3-align-fnames';
+import { alignFrames } from './4-align-fnames';
 import { buildAtlas, atlasJson, frameFileName } from './atlas';
 import { keyColor, withinFuzz } from './color-key';
 import { gifDelayCentiseconds, writeGif } from './gif';
-import { crop, loadRaster, pixelAt, writePng } from './4-raster';
+import { crop, loadRaster, pixelAt, writePng } from './3-raster';
 import { CliError, type Options, type Rgba } from './9-types';
 
 export async function sliceSheet(options: Options): Promise<void> {
