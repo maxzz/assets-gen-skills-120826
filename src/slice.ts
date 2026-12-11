@@ -2,7 +2,7 @@
  * Cut a sprite sheet into equal frames, then write a looping GIF, a clean atlas
  * PNG, and a TexturePacker JSON Hash atlas (Phaser's load.atlas).
  *
- * Port of vargHQ/skills gpt-image-sprite-sheet scripts/slice.sh (MIT).
+ * Port of vargHQ/skills gpt-image-26-sprite-sheet scripts/slice.sh (MIT).
  * The 4×4 sheet spec in SKILL.md is credited to @SSSS_CRYPTOMAN.
  *
  * Usage: node dist/slice.js <sheet.png> <cols> <rows> [options]

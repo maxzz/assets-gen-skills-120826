@@ -4,7 +4,7 @@ A 4×4 GPT Image sprite sheet becomes frames, a looping GIF, an atlas PNG, and a
 
 <p><img src="https://s3.varg.ai/files/194b94d0-58ff-4e8b-91de-4f1959d04013/file_1dadec5fbb07.webp" alt="A 4x4 sprite sheet of a cartoon knight beside the sliced run cycle." width="480"></p>
 
-The sheet spec is the one @SSSS_CRYPTOMAN published for GPT Image (translated in [SKILL.md](./SKILL.md)). The slicer is a TypeScript port of the MIT-licensed `slice.sh` from [vargHQ/skills](https://github.com/vargHQ/skills) (`gpt-image-sprite-sheet`). It does not need bash or ImageMagick.
+The sheet spec is the one @SSSS_CRYPTOMAN published for GPT Image (translated in [SKILL.md](./SKILL.md)). The slicer is a TypeScript port of the MIT-licensed `slice.sh` from [vargHQ/skills](https://github.com/vargHQ/skills) (`gpt-image-26-sprite-sheet`). It does not need bash or ImageMagick.
 
 ## Build
 
@@ -20,10 +20,10 @@ npm install
 
 ```bash
 npm run build:skill
-pnpm dlx skills add ./skill-dist/gpt-image-sprite-sheet
+pnpm dlx skills add ./skill-dist/gpt-image-26-sprite-sheet
 ```
 
-`build:skill` first bumps the patch version (`scripts/bump-version.mjs` — updates `package.json` and `package-lock.json`, with no git commit or tag), then assembles `skill-dist/gpt-image-sprite-sheet/` — `SKILL.md`, the built `dist/slice.js`, `LICENSE`, and a minimal `package.json` with the `sharp` runtime dependency — separate from the Vite output in `dist/`. Anyone can install that folder with the skills CLI (`pnpm dlx skills add ...`, or `npx skills add ...`; add `-g` for all projects), then run `npm install` once inside the installed skill folder to fetch `sharp`. `skill-dist/` is gitignored, like `dist/`.
+`build:skill` first bumps the patch version (`scripts/bump-version.mjs` — updates `package.json` and `package-lock.json`, with no git commit or tag), then assembles `skill-dist/gpt-image-26-sprite-sheet/` — `SKILL.md`, the built `dist/slice.js`, `LICENSE`, and a minimal `package.json` with the `sharp` runtime dependency — separate from the Vite output in `dist/`. Anyone can install that folder with the skills CLI (`pnpm dlx skills add ...`, or `npx skills add ...`; add `-g` for all projects), then run `npm install` once inside the installed skill folder to fetch `sharp`. `skill-dist/` is gitignored, like `dist/`.
 
 | Path | Role |
 |---|---|
@@ -88,7 +88,7 @@ Godot 4 does not read the JSON. On an AnimatedSprite2D, use "Add frames from spr
 ```bash
 git add .
 git commit -m "Add the TypeScript sprite-sheet slicer"
-git remote add origin git@github.com:USER/gpt-image-sprite-sheet.git
+git remote add origin git@github.com:USER/gpt-image-26-sprite-sheet.git
 git push -u origin HEAD
 ```
 

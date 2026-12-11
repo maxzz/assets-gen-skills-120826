@@ -5,7 +5,7 @@
 // package.json carrying the `sharp` runtime dependency, so the folder is
 // self-contained once installed. Anyone can then install it with the
 // skills CLI, e.g.:
-//   pnpm dlx skills add ./skill-dist/gpt-image-sprite-sheet
+//   pnpm dlx skills add ./skill-dist/gpt-image-26-sprite-sheet
 // Run via `pnpm run build:skill`, which bumps the version and builds
 // dist/slice.js first.
 
