@@ -19,7 +19,7 @@ npm install
 ### Build an installable skill folder
 
 ```bash
-npm run build:skill
+pnpm run build:skill
 pnpm dlx skills add ./skill-dist/gpt-image-26-sprite-sheet
 ```
 
